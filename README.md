@@ -1,5 +1,7 @@
 # Phira skins
 
+[![License](https://img.shields.io/github/license/ggmolly/phigrospp-phira-skins)](LICENSE)
+
 A mod for [Phigros++](https://github.com/ggmolly/PhigrosPlusPlus) that plays with the resource packs made for [Phira](https://github.com/TeamFlos/phira): the notes, the hit effect and the hit sounds of a pack replace the game's, and the judge lines take its colours.
 
 ![Two imported packs in the mod's tab, then a chart played with one of them](preview.gif)
