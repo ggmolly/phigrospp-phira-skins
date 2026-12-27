@@ -11,9 +11,9 @@ local IMAGES = { "click", "click_mh", "drag", "drag_mh", "flick", "flick_mh", "h
 local NOTES = { click = "tap", drag = "drag", flick = "flick" } -- the skin api's names, for sounds too
 local ZIP = { "application/zip", "application/x-zip-compressed", "application/octet-stream" } -- providers disagree
 local SLOPE = CS.SettingItemsManager.InverseSlope
-local ROW, CARD, GAP = 112, 208, 16 -- the height of a row, of a pack's, and the space between two
+local ROW, CARD, BUTTON, GAP = 112, 208, 84, 16 -- the height of a row, of a pack's, of the button, and between two
 local PERFECT, GOOD = 0xe1ffec9f, 0xebb4e1ff -- phira's colours of a perfect and of a good hit, for a pack without any
-local WHITE, DIM, BLUE = { 1, 1, 1, 1 }, { 1, 1, 1, 0.5 }, { 0.56, 0.86, 1, 1 }
+local WHITE, BLACK, DIM, BLUE = { 1, 1, 1, 1 }, { 0, 0, 0, 1 }, { 1, 1, 1, 0.5 }, { 0.56, 0.86, 1, 1 }
 local FAINT, LIT = { 1, 1, 1, 0.08 }, { 1, 1, 1, 0.2 } -- a row, and the one in use
 
 -- a value of info.yml: a number (0x... for a colour), true or false, a list, or a text with or without quotes
@@ -156,8 +156,8 @@ local function delete(pack)
   use(pack == used and "" or inUse)
 end
 
--- the tab: a row to import a pack, one for the game's own notes, then a card per pack with its hit effect, its name
--- and its tap, drag and flick. the one in use is lit and says so, a tap uses another
+-- the tab: a row for the game's own notes, a card per pack with its hit effect, its name and its tap, drag and flick,
+-- then a button to import a pack. the one in use is lit and says so, a tap uses another
 tab(TAB, nil, function(view, font)
   local area = view.rect
   local list = kit.list(view, "phira-skins", { 0, 0 }, { area.m_Width, area.m_Height }, math.floor(area.m_Width * 0.8))
@@ -184,7 +184,9 @@ tab(TAB, nil, function(view, font)
     return shape.transform
   end
   local right = list.width - 48
-  row(ROW, 40, ROW / 2, "Import a pack", "Pick the .zip of a Phira resource pack", false, right, import)
+  local header = kit.rect(list.rows, "phira-skins-header", { 0, 0 }, { list.width, kit.HEADER }, { 0, 0, 0, 0 }, { 0, 1 })
+  kit.header(header.transform, font, "Skins", "star", #packs > 0 and ("%d imported"):format(#packs) or nil)
+  y = kit.HEADER
   row(ROW, 40, ROW / 2, "Phigros", "The game's own notes, hit effect and sounds", not used, right,
     function() use("") end)
   for _, pack in ipairs(packs) do
@@ -211,7 +213,11 @@ tab(TAB, nil, function(view, font)
       { 1, 0.5 })
     tappable(around, function() delete(pack) end)
   end
-  list.content.sizeDelta = { 0, y + GAP }
+  local button = kit.bar(list.rows, "phira-skins-import", { -y * SLOPE, -y }, { list.width, BUTTON }, WHITE)
+  write(button.transform, { (list.width - BUTTON * SLOPE) / 2, BUTTON / 2 }, 30, "Import a pack's .zip", BLACK, 4, -- MiddleCenter
+    { 0.5, 0.5 })
+  tappable(button, import)
+  list.content.sizeDelta = { 0, y + BUTTON + GAP * 2 }
 end)
 
 if not used then return end
