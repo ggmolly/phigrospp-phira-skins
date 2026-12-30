@@ -3,7 +3,7 @@
 -- its tab of the settings lists the packs with their notes and hit effect. using, importing or deleting a pack
 -- reloads the mods, so the pack in use is only read as this file runs
 
-local UE, IO, kit = CS.UnityEngine, CS.System.IO, phigrospp.ui
+local UE, kit = CS.UnityEngine, phigrospp.ui
 local TAB = "Phira skins"
 local DIR = phigrospp.root .. "/phira-skins/"
 local IN_USE = DIR .. "in-use" -- the folder of the pack in use, empty for the game's own notes
@@ -101,8 +101,7 @@ local function unpack(data)
   check(#kept == 1, "It has none of the images and sounds of a Phira resource pack.")
   local folder = phigrospp.hex(phigrospp.crypto.sha512(tostring(info.name))):sub(1, 16)
   local dir = DIR .. folder
-  if IO.Directory.Exists(dir) then IO.Directory.Delete(dir, true) end
-  IO.Directory.CreateDirectory(dir)
+  if phigrospp.exists(dir) then phigrospp.remove(dir) end
   for _, name in ipairs(kept) do phigrospp.write(dir .. "/" .. name, files[root .. name]) end
   return folder
 end
@@ -124,16 +123,15 @@ end
 
 -- the packs ------------------------------------------------------------------------------------------------------
 
-IO.Directory.CreateDirectory(DIR)
-if not IO.File.Exists(IN_USE) then phigrospp.write(IN_USE, "") end
+if not phigrospp.exists(IN_USE) then phigrospp.write(IN_USE, "") end
 local inUse, packs, used = phigrospp.read(IN_USE), {}, nil
 
-local folders = IO.DirectoryInfo(DIR):GetDirectories()
-for i = 0, #folders - 1 do
-  local folder = folders[i].Name
-  local info = parse(phigrospp.read(DIR .. folder .. "/info.yml"))
-  packs[#packs + 1] = { folder = folder, dir = DIR .. folder .. "/", info = info, name = tostring(info.name) }
-  if folder == inUse then used = packs[#packs] end
+for _, folder in ipairs(phigrospp.list(DIR)) do
+  if phigrospp.exists(DIR .. folder .. "/info.yml") then
+    local info = parse(phigrospp.read(DIR .. folder .. "/info.yml"))
+    packs[#packs + 1] = { folder = folder, dir = DIR .. folder .. "/", info = info, name = tostring(info.name) }
+    if folder == inUse then used = packs[#packs] end
+  end
 end
 table.sort(packs, function(a, b) return a.name:lower() < b.name:lower() end)
 
@@ -152,7 +150,7 @@ local function delete(pack)
         yes = "Delete", danger = true }) then
     return
   end
-  IO.Directory.Delete(pack.dir, true)
+  phigrospp.remove(pack.dir)
   use(pack == used and "" or inUse)
 end
 
@@ -190,7 +188,7 @@ tab(TAB, nil, function(view, font)
   row(ROW, 40, ROW / 2, "Phigros", "The game's own notes, hit effect and sounds", not used, right,
     function() use("") end)
   for _, pack in ipairs(packs) do
-    local function has(file) return IO.File.Exists(pack.dir .. file) end
+    local function has(file) return phigrospp.exists(pack.dir .. file) end
     local card = row(CARD, 224, 52, pack.name, tostring(pack.info.author or ""), pack == used, right - 76,
       function() use(pack.folder) end)
     local function show(file, pos, box, tint)
@@ -225,7 +223,7 @@ if not used then return end
 -- the pack in use ------------------------------------------------------------------------------------------------
 
 local dir, info = used.dir, used.info
-local function has(file) return IO.File.Exists(dir .. file) end
+local function has(file) return phigrospp.exists(dir .. file) end
 
 -- phira draws a note's image as wide as the game draws its own, and its _mh image (the look of notes hit together,
 -- wider by its glow) at the same scale: the pixels per unit of each group of kinds, set by its plain image

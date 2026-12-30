@@ -22,7 +22,7 @@ The mod adds a **Phira skins** tab to the settings, with a card per pack: a fram
 | A pack's card | A tap uses the pack, the one in use is lit. Its bin deletes it |
 | Import a pack's .zip | Opens Android's file picker on it |
 
-A pack imported again replaces the one of the same name. Packs are kept in `phigros++/phira-skins/`.
+A pack imported again replaces the one of the same name. Packs are kept in `phigros++/data/ggmolly/phigrospp-phira-skins/`.
 
 ## What a pack changes
 
@@ -44,4 +44,4 @@ A pack imported again replaces the one of the same name. Packs are kept in `phig
 
 The pack is unpacked by Phigros++, which refuses any file leaving its folder, and only the files above are kept. Everything else is the skin API of Phigros++: `skin.note` with sprites cut from the pack's images, `skin.effect`, `skin.line` and `hitsound`. Using, importing or deleting a pack reloads the mods, so the pack in use is read once.
 
-It needs Phigros++ 1.12.0 or newer, for the header its tab shares with the game's other settings.
+It needs Phigros++ 1.13.0 or newer.
