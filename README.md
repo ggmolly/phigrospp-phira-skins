@@ -36,7 +36,7 @@ A pack imported again replaces the one of the same name. Packs are kept in `phig
 | `hit_fx.png` | The hit effect: the `hitFx` grid of frames played over `hitFxDuration` seconds, `hitFxScale` times as wide as the game's effect, in `colorPerfect` and `colorGood` unless `hitFxTinted` is off |
 | `click.ogg`, `drag.ogg`, `flick.ogg` | The hit sounds |
 
-`colorPerfect` and `colorGood` are also the judge lines' colours on an all perfect and on a full combo. `hideParticles` hides the game's sparks around a hit. A file the pack doesn't have keeps the game's own.
+`colorPerfect` and `colorGood` are also the judge lines' colors on an all perfect and on a full combo. `hideParticles` hides the game's sparks around a hit. A file the pack doesn't have keeps the game's own.
 
 `hitFxRotate`, `holdKeepHead`, `holdRepeat`, `holdCompact` and `ending.mp3` are left out: the game always draws effects upright and lays holds out its own way, and the mod changes how the chart looks, never where notes are.
 
