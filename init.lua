@@ -12,11 +12,11 @@ local NOTES = { click = "tap", drag = "drag", flick = "flick" } -- the skin api'
 local ZIP = { "application/zip", "application/x-zip-compressed", "application/octet-stream" } -- providers disagree
 local SLOPE = CS.SettingItemsManager.InverseSlope
 local ROW, CARD, BUTTON, GAP = 112, 208, 84, 16 -- the height of a row, of a pack's, of the button, and between two
-local PERFECT, GOOD = 0xe1ffec9f, 0xebb4e1ff -- phira's colours of a perfect and of a good hit, for a pack without any
+local PERFECT, GOOD = 0xe1ffec9f, 0xebb4e1ff -- phira's colors of a perfect and of a good hit, for a pack without any
 local WHITE, BLACK, DIM, BLUE = { 1, 1, 1, 1 }, { 0, 0, 0, 1 }, { 1, 1, 1, 0.5 }, { 0.56, 0.86, 1, 1 }
 local FAINT, LIT = { 1, 1, 1, 0.08 }, { 1, 1, 1, 0.2 } -- a row, and the one in use
 
--- a value of info.yml: a number (0x... for a colour), true or false, a list, or a text with or without quotes
+-- a value of info.yml: a number (0x... for a color), true or false, a list, or a text with or without quotes
 local function value(text)
   local list = text:match("^%[(.*)%]$")
   if list then
@@ -142,7 +142,7 @@ local function texture(path)
   return textures[path]
 end
 
--- a colour of info.yml, 0xaarrggbb or 0xrrggbb when it isn't see-through: its red, green, blue and alpha up to 255
+-- a color of info.yml, 0xaarrggbb or 0xrrggbb when it isn't see-through: its red, green, blue and alpha up to 255
 local function channels(c) return c >> 16 & 255, c >> 8 & 255, c & 255, c > 0xffffff and c >> 24 or 255 end
 
 local function delete(pack)
@@ -197,7 +197,7 @@ tab(TAB, nil, function(view, font)
       picture.color = tint
       kit.fit(picture, texture(pack.dir .. file))
     end
-    -- its hit effect in the colour of a perfect hit, then its notes up to where the card's slanted end starts
+    -- its hit effect in the color of a perfect hit, then its notes up to where the card's slanted end starts
     local r, g, b = channels(pack.info.hitFxTinted ~= false and (pack.info.colorPerfect or PERFECT) or 0xffffff)
     show("still.png", { 28, CARD / 2 }, { 168, 168 }, { r / 255, g / 255, b / 255, 1 })
     local width = (list.width - 224 - CARD * SLOPE - 48) / 3
@@ -278,5 +278,5 @@ if has("hit_fx.png") then
     scale = info.hitFxScale or 1, perfect = tinted and perfect, good = tinted and good,
     sparks = not info.hideParticles })
 end
--- phira's lines are of the same colours on an all perfect and on a full combo, the game's own unless the pack says
+-- phira's lines are of the same colors on an all perfect and on a full combo, the game's own unless the pack says
 if info.colorPerfect or info.colorGood then skin.line({ ap = perfect:sub(1, 7), fc = good:sub(1, 7) }) end
